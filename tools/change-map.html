@@ -69,7 +69,7 @@ details.tip summary{cursor:pointer;font-size:12px;color:var(--purple);font-weigh
 .milestones span{font-size:11px;color:#6f6089;border-radius:50px;background:#f3effb;padding:5px 9px}
 .below{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .footnote{color:var(--muted);font-size:12px}
-.board{position:sticky;top:16px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:18px}
+.board{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:18px}
 .board-head{display:flex;align-items:start;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .board h2{font-size:17px}.board .subtitle{font-size:11px;color:var(--muted);margin-top:4px}
 .mapnodes{margin-top:14px;display:grid;gap:2px}
@@ -97,7 +97,7 @@ details.tip summary{cursor:pointer;font-size:12px;color:var(--purple);font-weigh
 #notice{color:#674992;font-size:12px;margin:10px 0 0}
 .hidden-tip .therapist{display:none!important}
 @media(max-width:1150px){.work{grid-template-columns:1fr 390px}.board{top:10px}}
-@media(max-width:940px){.work{grid-template-columns:1fr}.board{position:static}.two{grid-template-columns:1fr}.nav{overflow:auto;flex-wrap:nowrap}}
+@media(max-width:940px){.work{grid-template-columns:1fr}.board{position:static;max-height:none;overflow:visible}.two{grid-template-columns:1fr}.nav{overflow:auto;flex-wrap:nowrap}}
 @media(max-width:520px){.wrap{padding:14px 12px 30px}.top{padding:13px 12px}.panel,.board{padding:14px}.repeat-main{grid-template-columns:minmax(0,1fr) 76px auto}.choice-list{grid-template-columns:1fr}.top h1{font-size:20px}}
 @media print{
 @page{size:A4;margin:13mm}
@@ -107,7 +107,7 @@ body{background:white;font-size:11pt}
 .work{display:block}
 #p3{display:block!important}
 #p3>.panel{padding:0;border:0;box-shadow:none}
-#p3>.panel:first-child{display:none}
+
 .showprint{display:block!important}
 .sumrow{break-inside:avoid}
 .summary{gap:2px}.sumrow{padding:8px 0}
@@ -399,7 +399,7 @@ function updatePreview(){
  $('planPreview').textContent=(field('ifpart')||field('thenpart'))?'Если '+(field('ifpart')||'…')+', то '+(field('thenpart')||'…')+'.':'Если …, то …';
 }
 function jump(id){
- const group=id==='thoughtList'||id==='emotionList'?0: ['purpose','escape','need','reinforce','past'].includes(id)?1:['cue','alternative','skill','barrier','ifpart','thenpart','check'].includes(id)?2:0;
+ const group=id==='thoughtList'||id==='emotionList'?0: ['purpose','escape','need','reinforce','past'].includes(id)?1:['cue','alternative','skill','barrier','ifpart','thenpart','check','targets'].includes(id)?2:id==='clientcheck'?3:0;
  go(group);const target=$(id);if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('pulse');setTimeout(()=>target.classList.remove('pulse'),700);const control=target.matches('textarea')?target:target.querySelector('textarea');if(control)control.focus({preventScroll:true});}
 }
 function fill(){
